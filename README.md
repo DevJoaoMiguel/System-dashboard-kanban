@@ -11,9 +11,11 @@ Aplicação pessoal de organização de ideias e projetos, com Node.js, Express,
 2. Copie `.env.example` para `.env` e mantenha os segredos apenas nesse arquivo local, que não deve ser enviado ao Git.
 3. Instale as dependências: `npm install`
 4. Configure `SESSION_SECRET` no `.env` com uma chave aleatória longa e exclusiva. Defina também `SEED_ANA_PASSWORD` e `SEED_JOAO_PASSWORD` com as senhas iniciais, apenas no `.env` local ou nos segredos do provedor (nunca as publique).
-5. Pare qualquer servidor IdeaFlow em execução e prepare o banco: `npm run db:setup`
-6. Inicie: `npm run dev`
+5. Pare qualquer servidor IdeaFlow em execução.
+6. Inicie o projeto: `npm run dev` (o banco será criado/atualizado e o seed será executado automaticamente antes do servidor iniciar)
 7. Acesse `http://localhost:3000`
+
+Também é possível preparar o banco separadamente com `npm run db:setup`.
 
 `npm run db:setup` cria/atualiza o schema PostgreSQL e executa o seed. Se você já tinha dados em MySQL, siga a seção **Migração de dados MySQL** antes do seed. Não execute o seed se as contas já foram copiadas.
 

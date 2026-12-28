@@ -4,7 +4,7 @@
   "description": "Gestor pessoal de ideias e projetos com Kanban",
   "main": "server.js",
   "scripts": {
-    "dev": "nodemon server.js",
+    "dev": "npm run db:setup && nodemon server.js",
     "start": "node server.js",
     "prisma:generate": "prisma generate",
     "db:push": "prisma db push",
