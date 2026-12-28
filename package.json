@@ -1,0 +1,9 @@
+{
+  "name": "ideaflow",
+  "version": "1.0.0",
+  "description": "Gestor pessoal de ideias e projetos com Kanban",
+  "main": "server.js",
+  "scripts": {"dev":"nodemon server.js", "start":"node server.js", "prisma:generate":"prisma generate", "db:push":"prisma db push", "db:seed":"node prisma/seed.js", "db:setup":"prisma generate && prisma db push && node prisma/seed.js"},
+  "dependencies": {"@prisma/client":"^6.19.0", "dotenv":"^16.4.7", "ejs":"^3.1.10", "express":"^4.21.2", "method-override":"^3.0.0"},
+  "devDependencies": {"nodemon":"^3.1.9", "prisma":"^6.19.0"}
+}

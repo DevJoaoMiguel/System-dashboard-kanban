@@ -1,0 +1,147 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum PlannerType {
+  TASK
+  APPOINTMENT
+  ROUTINE
+  NOTE
+}
+
+model Board {
+  id        Int      @id @default(autoincrement())
+  name      String
+  createdAt DateTime @default(now())
+  userId    Int?     @unique
+  user      User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  columns   Column[]
+}
+
+model Setting {
+  id            Int    @id @default(autoincrement())
+  userId        Int?   @unique
+  user          User?  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  profileName   String @default("Meu espaço")
+  workspaceName String @default("Meu espaço de ideias")
+  theme        String @default("light")
+  accentColor  String @default("#7164e8")
+}
+
+model User {
+  id                Int      @id @default(autoincrement())
+  username          String   @unique @db.VarChar(40)
+  displayName       String   @db.VarChar(80)
+  passwordHash      String   @db.VarChar(255)
+  mustChangePassword Boolean @default(true)
+  createdAt         DateTime @default(now())
+  board             Board?
+  settings          Setting?
+  plannerItems      PlannerItem[]
+}
+
+model Session {
+  sid       String   @id @db.VarChar(191)
+  data      String   @db.LongText
+  expiresAt DateTime
+
+  @@index([expiresAt])
+}
+
+model PlannerItem {
+  id            Int         @id @default(autoincrement())
+  userId        Int
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title         String      @db.VarChar(120)
+  details       String?     @db.Text
+  type          PlannerType @default(TASK)
+  scheduledFor  DateTime
+  recurrenceDay Int?
+  isRoutine     Boolean     @default(false)
+  reminderMinutesBefore Int?
+  reminderAt    DateTime?
+  completedAt   DateTime?
+  createdAt     DateTime    @default(now())
+  occurrences   PlannerOccurrence[]
+
+  @@index([userId, scheduledFor])
+  @@index([userId, recurrenceDay])
+}
+
+model PlannerOccurrence {
+  id            Int         @id @default(autoincrement())
+  plannerItemId Int
+  plannerItem   PlannerItem @relation(fields: [plannerItemId], references: [id], onDelete: Cascade)
+  date          DateTime
+  completedAt   DateTime?
+
+  @@unique([plannerItemId, date])
+  @@index([date])
+}
+
+model Column {
+  id       Int     @id @default(autoincrement())
+  name     String
+  color    String  @default("#64748b")
+  position Int     @default(0)
+  isDone   Boolean @default(false)
+  boardId  Int
+  board    Board   @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  ideas    Idea[]
+}
+
+model Idea {
+  id          Int       @id @default(autoincrement())
+  title       String
+  description String?   @db.Text
+  objective   String?   @db.Text
+  category    String    @default("Pessoal")
+  priority    Priority  @default(MEDIUM)
+  dueDate     DateTime?
+  completedAt DateTime?
+  position    Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  columnId    Int
+  column      Column    @relation(fields: [columnId], references: [id], onDelete: Restrict)
+  tasks       Task[]
+  comments    Comment[]
+  activities  Activity[]
+}
+
+model Task {
+  id        Int      @id @default(autoincrement())
+  title     String
+  completed Boolean  @default(false)
+  createdAt DateTime @default(now())
+  ideaId    Int
+  idea      Idea     @relation(fields: [ideaId], references: [id], onDelete: Cascade)
+}
+
+model Comment {
+  id        Int      @id @default(autoincrement())
+  content   String   @db.Text
+  createdAt DateTime @default(now())
+  ideaId    Int
+  idea      Idea     @relation(fields: [ideaId], references: [id], onDelete: Cascade)
+}
+
+model Activity {
+  id        Int      @id @default(autoincrement())
+  action    String
+  createdAt DateTime @default(now())
+  ideaId    Int
+  idea      Idea     @relation(fields: [ideaId], references: [id], onDelete: Cascade)
+}

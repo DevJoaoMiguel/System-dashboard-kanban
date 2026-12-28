@@ -1,0 +1,26 @@
+<%- include('partials/head', {title}) %><%- include('partials/sidebar', {active}) %>
+<main class="main-content">
+  <header class="topbar"><button class="mobile-menu" aria-label="Abrir menu" aria-expanded="false" onclick="toggleSidebar()"><i class="bi bi-list"></i></button><div class="breadcrumb-text"><%= settings.workspaceName %> <i class="bi bi-chevron-right"></i> <strong>Perfil e aparência</strong></div><span class="settings-status"><i class="bi bi-shield-check"></i> Preferências salvas neste dispositivo</span></header>
+  <section class="page-heading"><div><div class="eyebrow">PERSONALIZE O SEU ESPAÇO</div><h1>Perfil e aparência</h1><p>Deixe o IdeaFlow com a sua cara. As alterações são aplicadas em todo o sistema.</p></div></section>
+  <% if (saved) { %><div class="settings-success"><i class="bi bi-check-circle-fill"></i> Preferências atualizadas com sucesso.</div><% } %>
+  <form class="settings-layout" action="/settings" method="post">
+    <section class="panel settings-card">
+      <div class="settings-section-heading"><div class="settings-section-icon"><i class="bi bi-person-circle"></i></div><div><h2>Seu perfil</h2><p>Personalize como seu perfil aparece no espaço de trabalho.</p></div></div>
+      <div class="profile-preview"><div class="profile-avatar profile-avatar-large"><%= settings.profileName.split(/\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase() %></div><div><strong><%= settings.profileName %></strong><small>Perfil local do IdeaFlow</small></div><span class="preview-badge"><i class="bi bi-check-circle-fill"></i> Ativo</span></div>
+      <div class="mb-3"><label class="form-label" for="profileName">Nome de exibição</label><input class="form-control" id="profileName" name="profileName" maxlength="40" value="<%= settings.profileName %>" placeholder="Como devemos chamar você?" required><div class="form-text">Até 40 caracteres. As iniciais aparecem no menu lateral.</div></div>
+      <div><label class="form-label" for="workspaceName">Nome do espaço</label><input class="form-control" id="workspaceName" name="workspaceName" maxlength="80" value="<%= settings.workspaceName %>" placeholder="Meu espaço de ideias" required></div>
+    </section>
+    <section class="panel settings-card">
+      <div class="settings-section-heading"><div class="settings-section-icon appearance-icon"><i class="bi bi-palette2"></i></div><div><h2>Aparência do sistema</h2><p>Escolha o tema e a cor de destaque da interface.</p></div></div>
+      <fieldset class="theme-picker"><legend class="form-label">Tema</legend><label class="theme-option"><input type="radio" name="theme" value="light" <%= settings.theme === 'light' ? 'checked' : '' %>><span class="theme-preview theme-preview-light"><i class="bi bi-sun"></i><span></span><span></span></span><strong>Claro</strong><small>Visual luminoso</small></label><label class="theme-option"><input type="radio" name="theme" value="dark" <%= settings.theme === 'dark' ? 'checked' : '' %>><span class="theme-preview theme-preview-dark"><i class="bi bi-moon-stars"></i><span></span><span></span></span><strong>Escuro</strong><small>Confortável à noite</small></label></fieldset>
+      <div class="accent-setting"><div><label class="form-label mb-1" for="accentColor">Cor de destaque</label><div class="form-text">Usada em botões, links e indicadores.</div></div><div class="accent-control"><input class="form-control form-control-color" type="color" id="accentColor" name="accentColor" value="<%= settings.accentColor %>" title="Escolha a cor de destaque"><span id="accentHex"><%= settings.accentColor %></span></div></div>
+    </section>
+    <div class="settings-savebar"><span><i class="bi bi-info-circle"></i> Preferências deste espaço, sem contas de usuário.</span><button type="submit" class="btn btn-primary"><i class="bi bi-check2-circle"></i> Salvar preferências</button></div>
+  </form>
+</main>
+<script>
+  const accentPicker = document.getElementById('accentColor');
+  accentPicker.addEventListener('input', () => { document.getElementById('accentHex').textContent = accentPicker.value; document.body.style.setProperty('--purple', accentPicker.value); });
+  document.querySelectorAll('input[name="theme"]').forEach(input => input.addEventListener('change', () => { document.body.dataset.theme = input.value; }));
+</script>
+<%- include('partials/footer') %>

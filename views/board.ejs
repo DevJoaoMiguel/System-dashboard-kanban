@@ -1,0 +1,55 @@
+<%- include('partials/head', {title}) %><%- include('partials/sidebar', {active}) %>
+<main class="main-content">
+  <header class="topbar">
+    <button class="mobile-menu" aria-label="Abrir menu" aria-expanded="false" onclick="toggleSidebar()"><i class="bi bi-list"></i></button>
+    <div class="breadcrumb-text"><%= settings.workspaceName %> <i class="bi bi-chevron-right"></i> <strong>Quadro Kanban</strong></div>
+    <a href="/ideas/new" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Nova ideia</a>
+  </header>
+  <section class="page-heading board-heading">
+    <div><div class="eyebrow">ORGANIZAÇÃO VISUAL</div><h1><%= board.name %></h1><p>Arraste seus cards entre as etapas e personalize o fluxo do seu jeito.</p></div>
+    <div class="board-tools"><input id="boardSearch" class="form-control search-input" placeholder="Buscar ideia..." aria-label="Buscar ideia"><button class="btn btn-primary" onclick="openColumnModal()"><i class="bi bi-plus-lg"></i> Nova etapa</button></div>
+  </section>
+  <div class="kanban-board" id="kanbanBoard">
+    <% board.columns.forEach(column => { %>
+      <section class="kanban-column" data-column-id="<%= column.id %>" style="--stage-color:<%= column.color %>">
+        <div class="column-heading">
+          <button class="stage-drag-handle" type="button" aria-label="Arraste para mudar a posição de <%= column.name %>" title="Arraste para mudar a posição"><i class="bi bi-grip-vertical"></i></button><span class="column-color" style="background:<%= column.color %>"></span><strong><%= column.name %></strong><span class="column-count"><%= column.ideas.length %></span>
+          <div class="column-actions ms-auto">
+            <button class="icon-button edit-column" type="button" title="Configurar etapa" aria-label="Configurar etapa <%= column.name %>" data-id="<%= column.id %>" data-name="<%= column.name %>" data-color="<%= column.color %>" data-done="<%= column.isDone %>"><i class="bi bi-pencil-square"></i></button>
+            <button class="icon-button delete-column" type="button" title="Excluir etapa" aria-label="Excluir etapa <%= column.name %>" data-id="<%= column.id %>" data-name="<%= column.name %>" <%= board.columns.length <= 1 ? 'disabled' : '' %>><i class="bi bi-trash3"></i></button>
+          </div>
+        </div>
+        <div class="kanban-cards" data-column-id="<%= column.id %>">
+          <% column.ideas.forEach(idea => { const done = idea.tasks.filter(t => t.completed).length; const progress = idea.tasks.length ? Math.round(done / idea.tasks.length * 100) : 0; %>
+            <article class="idea-card" data-id="<%= idea.id %>">
+              <div class="card-meta"><span class="category-label"><%= idea.category %></span><span class="priority-label priority-<%= idea.priority.toLowerCase() %>"><%= priorities[idea.priority] %></span></div>
+              <a href="/ideas/<%= idea.id %>" class="card-title"><%= idea.title %></a>
+              <% if (idea.description) { %><p class="card-description"><%= idea.description %></p><% } %>
+              <div class="card-progress"><div class="progress-label"><span>Progresso</span><strong><%= progress %>%</strong></div><div class="progress"><div class="progress-bar" style="width:<%= progress %>%"></div></div></div>
+              <div class="card-footer"><span><i class="bi bi-list-check"></i> <%= done %>/<%= idea.tasks.length %></span><% if (idea.dueDate) { %><span><i class="bi bi-calendar3"></i> <%= idea.dueDate.toLocaleDateString('pt-BR') %></span><% } %></div>
+            </article>
+          <% }) %>
+        </div>
+        <a class="add-card-link" href="/ideas/new"><i class="bi bi-plus"></i> Adicionar ideia</a>
+      </section>
+    <% }) %>
+  </div>
+</main>
+<div class="modal fade" id="columnModal" tabindex="-1" aria-labelledby="columnModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content app-modal">
+    <form id="columnForm">
+      <div class="modal-header"><div><span class="modal-kicker">FLUXO DO QUADRO</span><h2 class="modal-title" id="columnModalTitle">Criar etapa</h2><p class="modal-subtitle">Defina como essa etapa aparece no seu Kanban.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button></div>
+      <div class="modal-body"><input type="hidden" id="columnId"><div class="mb-3"><label class="form-label" for="columnName">Nome da etapa</label><input class="form-control" id="columnName" maxlength="40" placeholder="Ex.: Próximas ideias" required></div><div class="color-field"><div><label class="form-label mb-1" for="columnColor">Cor da etapa</label><div class="form-text">Use uma cor para identificar rapidamente este momento.</div></div><input type="color" class="form-control form-control-color" id="columnColor" value="#7164e8" title="Escolha uma cor"></div><label class="done-toggle mt-3"><span><strong>Etapa de conclusão</strong><small>Ideias aqui serão marcadas como concluídas.</small></span><input class="form-check-input" type="checkbox" id="columnDone"></label><div class="form-error" id="columnError" role="alert"></div></div>
+      <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-primary" type="submit"><i class="bi bi-check2"></i> Salvar etapa</button></div>
+    </form>
+  </div></div>
+</div>
+<div class="modal fade" id="deleteColumnModal" tabindex="-1" aria-labelledby="deleteColumnTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content app-modal">
+    <form id="deleteColumnForm"><div class="modal-header"><div><span class="modal-kicker danger-kicker">AÇÃO PERMANENTE</span><h2 class="modal-title" id="deleteColumnTitle">Excluir etapa?</h2><p class="modal-subtitle">A etapa será removida do quadro.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button></div>
+      <div class="modal-body"><input type="hidden" id="deleteColumnId"><div class="delete-warning"><i class="bi bi-exclamation-triangle"></i><span>As ideias não serão apagadas. Escolha para onde movê-las antes de excluir.</span></div><div class="mt-3"><label for="destinationColumn" class="form-label">Mover ideias para</label><select class="form-select" id="destinationColumn"><% board.columns.forEach(column => { %><option value="<%= column.id %>"><%= column.name %></option><% }) %></select></div><div class="form-error" id="deleteColumnError" role="alert"></div></div>
+      <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Manter etapa</button><button class="btn btn-danger" type="submit"><i class="bi bi-trash3"></i> Excluir etapa</button></div>
+    </form>
+  </div></div>
+</div>
+<script>window.ideaFlowBoard = true;</script><%- include('partials/footer') %>

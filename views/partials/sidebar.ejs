@@ -1,0 +1,12 @@
+<aside class="sidebar" id="sidebar">
+  <a href="/" class="brand"><span class="brand-icon"><i class="bi bi-lightbulb-fill"></i></span><span>idea<span class="brand-light">flow</span></span></a>
+  <div class="workspace-label">ESPAÇO DE TRABALHO</div>
+  <nav class="side-nav">
+    <a class="<%= active === 'dashboard' ? 'active' : '' %>" href="/"><i class="bi bi-grid-1x2"></i> Dashboard</a>
+    <a class="<%= active === 'board' ? 'active' : '' %>" href="/board"><i class="bi bi-kanban"></i> Quadro Kanban</a>
+    <a class="<%= active === 'ideas' ? 'active' : '' %>" href="/ideas"><i class="bi bi-lightbulb"></i> Todas as ideias</a>
+    <a class="<%= active === 'planner' ? 'active' : '' %>" href="/planner"><i class="bi bi-calendar-week"></i> Agenda da semana</a>
+    <a class="<%= active === 'routines' ? 'active' : '' %>" href="/routines"><i class="bi bi-arrow-repeat"></i> Minhas rotinas</a>
+  </nav>
+  <div class="sidebar-bottom profile-area"><div class="profile-avatar"><%= settings.profileName.split(/\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase() %></div><div class="profile-name"><strong><%= settings.profileName %></strong><small><a href="/account/password">Alterar senha</a></small></div><a class="icon-button settings-gear" href="/settings" title="Perfil e personalização" aria-label="Perfil e personalização"><i class="bi bi-gear-fill"></i></a><form method="post" action="/logout" class="logout-form" data-confirm="true" data-confirm-title="Sair do IdeaFlow?" data-confirm-message="Sua sessão será encerrada neste navegador. Seus dados continuarão salvos." data-confirm-action="Sair"><button class="icon-button logout-button" type="submit" title="Sair" aria-label="Sair"><i class="bi bi-box-arrow-right"></i></button></form></div>
+</aside>

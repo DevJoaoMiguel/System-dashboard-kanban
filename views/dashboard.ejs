@@ -1,0 +1,24 @@
+<%- include('partials/head', {title}) %><%- include('partials/sidebar', {active}) %>
+<main class="main-content">
+  <header class="topbar"><button class="mobile-menu" onclick="document.getElementById('sidebar').classList.toggle('open')"><i class="bi bi-list"></i></button><div class="breadcrumb-text">Meu espaço <i class="bi bi-chevron-right"></i> <strong>Dashboard</strong></div><a href="/ideas/new" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Nova ideia</a></header>
+  <section class="page-heading"><div><div class="eyebrow">VISÃO GERAL</div><h1>Bom trabalho começa com uma ideia.</h1><p>Acompanhe seu progresso e tire seus planos do papel.</p></div></section>
+  <section class="stats-grid">
+    <article class="stat-card"><div class="stat-top"><span>Total de ideias</span><span class="stat-icon purple"><i class="bi bi-lightbulb"></i></span></div><div class="stat-value"><%= stats.total %></div><div class="stat-foot">Ideias registradas</div></article>
+    <article class="stat-card"><div class="stat-top"><span>Em andamento</span><span class="stat-icon orange"><i class="bi bi-hourglass-split"></i></span></div><div class="stat-value"><%= stats.inProgress %></div><div class="stat-foot">Em desenvolvimento</div></article>
+    <article class="stat-card"><div class="stat-top"><span>Concluídas</span><span class="stat-icon green"><i class="bi bi-check2-circle"></i></span></div><div class="stat-value"><%= stats.completed %></div><div class="stat-foot">Ideias finalizadas</div></article>
+    <article class="stat-card"><div class="stat-top"><span>Taxa de conclusão</span><span class="stat-icon blue"><i class="bi bi-graph-up-arrow"></i></span></div><div class="stat-value"><%= stats.rate %><small>%</small></div><div class="stat-foot">Do total de ideias</div></article>
+  </section>
+  <section class="content-grid dashboard-grid">
+    <div class="panel chart-panel"><div class="panel-heading"><div><h2>Evolução ao longo do tempo</h2><p>Ideias criadas e concluídas por mês</p></div><span class="subtle-pill">Últimos 6 meses</span></div><div class="chart-wrap"><canvas id="evolutionChart"></canvas></div></div>
+    <div class="panel chart-panel"><div class="panel-heading"><div><h2>Por categoria</h2><p>Como suas ideias se distribuem</p></div></div><div class="donut-wrap"><canvas id="categoryChart"></canvas></div></div>
+  </section>
+  <section class="content-grid lower-grid">
+    <div class="panel"><div class="panel-heading"><div><h2>Ideias recentes</h2><p>Continue de onde você parou</p></div><a href="/ideas" class="text-link">Ver todas <i class="bi bi-arrow-right"></i></a></div>
+      <% if (!ideas.length) { %><div class="empty-state"><i class="bi bi-lightbulb"></i><strong>Seu espaço começa aqui</strong><span>Cadastre sua primeira ideia para acompanhar a evolução.</span><a href="/ideas/new" class="btn btn-primary mt-3">Criar primeira ideia</a></div><% } else { %>
+      <div class="recent-list"><% ideas.forEach(idea => { %><a href="/ideas/<%= idea.id %>" class="recent-item"><span class="idea-symbol"><i class="bi bi-lightbulb"></i></span><span class="recent-info"><strong><%= idea.title %></strong><small><%= idea.category %> · <%= idea.column.name %></small></span><span class="priority-dot <%= idea.priority.toLowerCase() %>"></span><i class="bi bi-chevron-right recent-arrow"></i></a><% }) %></div><% } %>
+    </div>
+    <div class="panel attention-panel"><div class="panel-heading"><div><h2>Pontos de atenção</h2><p>O que merece sua atenção</p></div></div><div class="attention-number"><i class="bi bi-calendar2-week"></i><strong><%= stats.overdue %></strong></div><strong>Ideias com prazo vencido</strong><p class="muted-copy">Revise os prazos para manter seus projetos em dia.</p><a href="/ideas" class="text-link">Revisar ideias <i class="bi bi-arrow-right"></i></a></div>
+  </section>
+</main>
+<script>window.ideaFlowCharts = <%- JSON.stringify(chart) %>;</script>
+<%- include('partials/footer') %>
