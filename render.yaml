@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: ideaflow
+    runtime: node
+    plan: starter
+    buildCommand: npm ci && npx prisma generate
+    preDeployCommand: npx prisma db push
+    startCommand: npm start
+    healthCheckPath: /login
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: SEED_ANA_PASSWORD
+        sync: false
+      - key: SEED_JOAO_PASSWORD
+        sync: false

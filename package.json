@@ -3,7 +3,27 @@
   "version": "1.0.0",
   "description": "Gestor pessoal de ideias e projetos com Kanban",
   "main": "server.js",
-  "scripts": {"dev":"nodemon server.js", "start":"node server.js", "prisma:generate":"prisma generate", "db:push":"prisma db push", "db:seed":"node prisma/seed.js", "db:setup":"prisma generate && prisma db push && node prisma/seed.js"},
-  "dependencies": {"@prisma/client":"^6.19.0", "dotenv":"^16.4.7", "ejs":"^3.1.10", "express":"^4.21.2", "method-override":"^3.0.0"},
-  "devDependencies": {"nodemon":"^3.1.9", "prisma":"^6.19.0"}
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js",
+    "prisma:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:seed": "node prisma/seed.js",
+    "db:setup": "prisma generate && prisma db push && node prisma/seed.js",
+    "db:migrate:mysql": "node scripts/migrate-mysql-to-supabase.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.0",
+    "@supabase/server": "^1.4.1",
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "method-override": "^3.0.0",
+    "mysql2": "^3.27.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9",
+    "prisma": "^6.19.0"
+  }
 }

@@ -3,8 +3,9 @@ generator client {
 }
 
 datasource db {
-  provider = "mysql"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 enum Priority {
@@ -54,7 +55,7 @@ model User {
 
 model Session {
   sid       String   @id @db.VarChar(191)
-  data      String   @db.LongText
+  data      String   @db.Text
   expiresAt DateTime
 
   @@index([expiresAt])
