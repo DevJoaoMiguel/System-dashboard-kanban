@@ -10,14 +10,14 @@ Aplicação pessoal de organização de ideias e projetos, com Node.js, Express,
 1. Crie um banco MySQL: `CREATE DATABASE ideaflow CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;`
 2. Copie `.env.example` para `.env` e ajuste usuário/senha do MySQL.
 3. Instale as dependências: `npm install`
-4. Configure `SESSION_SECRET` no `.env` com uma chave aleatória longa e exclusiva (por exemplo, 64 caracteres aleatórios).
+4. Configure `SESSION_SECRET` no `.env` com uma chave aleatória longa e exclusiva. Defina também `SEED_ANA_PASSWORD` e `SEED_JOAO_PASSWORD` com as senhas iniciais, apenas no `.env` local ou nos segredos do provedor (nunca as publique).
 5. Pare qualquer servidor IdeaFlow em execução e prepare o banco: `npm run db:setup`
 6. Inicie: `npm run dev`
 7. Acesse `http://localhost:3000`
 
 Para repetir a preparação do banco em uma instalação existente, use `npm run db:setup` depois de configurar o `.env`.
 
-O setup cria os dois perfis e um quadro particular para cada pessoa. No primeiro acesso, use `ana` / `ana123` ou `joao` / `joao123`; o sistema exige a troca por uma senha de pelo menos 8 caracteres antes de continuar. O processo de seed não redefine senhas já alteradas. Sessões separadas funcionam ao mesmo tempo em navegadores/perfis de navegador diferentes; no mesmo navegador, entrar no outro perfil substitui a sessão ativa.
+O setup cria os dois perfis e um quadro particular para cada pessoa. Entre com `ana` e a senha inicial escolhida em `SEED_ANA_PASSWORD`, ou `joao` e a senha inicial escolhida em `SEED_JOAO_PASSWORD`. O sistema exige a troca da senha no primeiro acesso. O processo de seed não redefine senhas já alteradas. Sessões separadas funcionam ao mesmo tempo em navegadores/perfis de navegador diferentes; no mesmo navegador, entrar no outro perfil substitui a sessão ativa.
 
 ## Estrutura
 - `server.js`: configuração e inicialização do Express

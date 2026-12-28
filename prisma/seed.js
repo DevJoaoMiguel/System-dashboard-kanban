@@ -16,8 +16,11 @@ async function seedAccount({ username, displayName, initialPassword }) {
 
 (async () => {
   try {
-    await seedAccount({ username: 'ana', displayName: 'Ana Julia', initialPassword: 'ana123' });
-    await seedAccount({ username: 'joao', displayName: 'Joao Miguel', initialPassword: 'joao123' });
+    const anaPassword = process.env.SEED_ANA_PASSWORD;
+    const joaoPassword = process.env.SEED_JOAO_PASSWORD;
+    if (!anaPassword || !joaoPassword) throw new Error('Defina SEED_ANA_PASSWORD e SEED_JOAO_PASSWORD no .env antes de executar o seed.');
+    await seedAccount({ username: 'ana', displayName: 'Ana Julia', initialPassword: anaPassword });
+    await seedAccount({ username: 'joao', displayName: 'Joao Miguel', initialPassword: joaoPassword });
     console.log('Contas locais e quadros pessoais preparados. As senhas iniciais precisam ser alteradas no primeiro acesso.');
   } catch (error) {
     console.error(error);
